@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 135px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: #181818;
+  border-bottom: 1px solid #282828;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #1db954;
+}
+
+.topbar h1 {
+  font-size: 1.15rem;
+}
+
+.storage-sub {
+  font-size: 0.78rem;
+  color: #b3b3b3;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ghost-btn {
+  background-color: #262626;
+  color: #e5e5e5;
+  border: 1px solid #3a3a3a;
+  font-size: 0.82rem;
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ghost-btn.enabled {
+  border-color: #1db954;
+  color: #1db954;
+}
+
+.import-btn {
+  background-color: #1db954;
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 10px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+.status-banner {
+  background-color: #1f2e24;
+  border: 1px solid #1db954;
+  color: #d9ffe6;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.status-banner.error {
+  background-color: #331c1c;
+  border-color: #ff6b6b;
+  color: #ffd6d6;
+}
+
+.status-banner.hidden {
+  display: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 16px;
+  color: #b3b3b3;
+}
+
+.empty-state .hint {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.track-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #1e1e1e;
+}
+
+.track-item.active {
+  background-color: #282828;
+  border-left: 4px solid #1db954;
+}
+
+.track-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.track-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-sub {
+  color: #b3b3b3;
+  font-size: 0.8rem;
+  margin-top: 3px;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.play-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1db954;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #9e9e9e;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.player-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #181818;
+  border-top: 1px solid #2a2a2a;
+  padding: 12px 20px;
+}
+
+.player-bar.hidden {
+  display: none;
+}
+
+.now-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.now-playing {
+  min-width: 0;
+  flex: 1;
+}
+
+.now-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-status {
+  font-size: 0.78rem;
+  color: #1db954;
+  margin-top: 2px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+button.primary-btn {
+  background-color: #1db954;
+  color: #000000;
+  padding: 8px 18px;
+}
+
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #b3b3b3;
+}
+
+#seekBar {
+  flex: 1;
+  accent-color: #1db954;
+}

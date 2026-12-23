@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>PulseStream — Local Audio Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>Your Library</h1>
+          <p id="storageCount" class="storage-sub">0 saved tracks</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="notifPermBtn" type="button" class="ghost-btn" title="Enable playback notifications">
+          Notify: Off
+        </button>
+        <button id="importBtn" type="button" class="import-btn">+ Import Songs</button>
+        <input
+          id="audioInput"
+          type="file"
+          multiple
+          style="position:fixed;left:-9999px;opacity:0;"
+        />
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="statusBanner" class="status-banner hidden"></div>
+
+      <div id="emptyState" class="empty-state">
+        <p>No saved songs yet.</p>
+        <p class="hint">
+          Tap <strong>+ Import Songs</strong>, open <strong>Files / My Files &rarr; Downloads</strong> on your phone, and select your songs.
+        </p>
+      </div>
+      <ul id="trackList" class="track-list" aria-label="Saved tracks"></ul>
+    </main>
+
+    <footer id="playerBar" class="player-bar hidden">
+      <div class="now-row">
+        <div class="now-playing">
+          <div id="nowTitle" class="now-title">Select a track</div>
+          <div id="nowStatus" class="now-status">Ready</div>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" type="button" aria-label="Previous track">Prev</button>
+          <button id="playPauseBtn" type="button" class="primary-btn" aria-label="Play or pause">Play</button>
+          <button id="nextBtn" type="button" aria-label="Next track">Next</button>
+        </div>
+      </div>
+
+      <div class="seek-row">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek position" />
+        <span id="durationTime">0:00</span>
+      </div>
+
+      <audio id="audioPlayer" preload="metadata"></audio>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
